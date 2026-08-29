@@ -4,60 +4,133 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Scoutify - Job Application Tracker</title>
-    <meta name="description" content="A minimal, clean job application tracker.">
-    <!-- Google Fonts for modern typography -->
+    <meta name="description" content="A minimal, clean job application tracker to keep on top of every role you've applied for.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+    <!-- ── Welcome Banner (shown only to first-time users) ── -->
+    <div id="welcome-banner" class="welcome-banner hidden">
+        <div class="welcome-inner">
+            <button id="dismiss-welcome" class="dismiss-btn" aria-label="Dismiss welcome message">&times;</button>
+            <div class="welcome-top">
+                <span class="welcome-icon">👋</span>
+                <div>
+                    <h2>Welcome to Scoutify!</h2>
+                    <p>Your personal job-hunt command centre. Here's how to get started:</p>
+                </div>
+            </div>
+            <ol class="tips-list">
+                <li><strong>Log an application</strong> — fill in the form below and click <em>Add Application</em>. Company and Role fields have smart suggestions built in.</li>
+                <li><strong>Track your progress</strong> — every application appears in the table. Use the stage dropdown in the <em>Actions</em> column to update where things stand.</li>
+                <li><strong>Stay on top of stages</strong> — Applied → Interviewing → Offer / Rejected. The coloured badge updates automatically.</li>
+                <li><strong>Your data is private</strong> — everything is saved locally in your browser. No account, no server, no data leaves your device.</li>
+            </ol>
+            <button id="got-it-btn" class="btn btn-primary btn-sm">Got it, let's go →</button>
+        </div>
+    </div>
+
     <div class="container">
+
+        <!-- ── Header ── -->
         <header class="app-header">
-            <h1>Scoutify</h1>
-            <p>Keep track of your job applications</p>
+            <div class="header-logo">
+                <span class="logo-mark">S</span>
+                <h1>Scoutify</h1>
+            </div>
+            <p class="header-sub">Track every application. Miss nothing.</p>
         </header>
 
+        <!-- ── Stats Bar ── -->
+        <div id="stats-bar" class="stats-bar hidden">
+            <div class="stat-pill" id="stat-total">
+                <span class="stat-num" id="stat-total-num">0</span>
+                <span class="stat-label">Total</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-pill stat-applied" id="stat-applied-pill">
+                <span class="stat-num" id="stat-applied-num">0</span>
+                <span class="stat-label">Applied</span>
+            </div>
+            <div class="stat-pill stat-interviewing" id="stat-interviewing-pill">
+                <span class="stat-num" id="stat-interviewing-num">0</span>
+                <span class="stat-label">Interviewing</span>
+            </div>
+            <div class="stat-pill stat-offer" id="stat-offer-pill">
+                <span class="stat-num" id="stat-offer-num">0</span>
+                <span class="stat-label">Offers</span>
+            </div>
+            <div class="stat-pill stat-rejected" id="stat-rejected-pill">
+                <span class="stat-num" id="stat-rejected-num">0</span>
+                <span class="stat-label">Rejected</span>
+            </div>
+        </div>
+
+        <!-- ── Add Application Form ── -->
         <section class="add-job-section">
-            <form id="add-job-form" class="job-form">
-                <div class="form-group">
-                    <label for="company">Company <span class="required">*</span></label>
-                    <input type="text" id="company" required placeholder="e.g. Google">
-                </div>
-                <div class="form-group">
-                    <label for="role">Role <span class="required">*</span></label>
-                    <input type="text" id="role" required placeholder="e.g. Frontend Developer">
-                </div>
-                <div class="form-group">
-                    <label for="date">Date Applied <span class="required">*</span></label>
-                    <input type="date" id="date" required>
-                </div>
-                <div class="form-group">
-                    <label for="stage">Current Stage</label>
-                    <select id="stage">
-                        <option value="Applied">Applied</option>
-                        <option value="Interviewing">Interviewing</option>
-                        <option value="Offer">Offer</option>
-                        <option value="Rejected">Rejected</option>
-                    </select>
-                </div>
-                <div class="form-group full-width">
-                    <label for="link">Job Posting Link</label>
-                    <input type="url" id="link" placeholder="https://...">
-                </div>
-                <div class="form-group full-width">
-                    <label for="notes">Notes</label>
-                    <textarea id="notes" rows="2" placeholder="Any details..."></textarea>
-                </div>
-                <div class="form-group full-width form-actions">
-                    <button type="submit" class="btn btn-primary">Add Application</button>
-                </div>
-            </form>
+            <div class="section-header">
+                <h2 class="section-title">Log an Application</h2>
+                <button id="toggle-form-btn" class="toggle-form-btn" aria-expanded="true" aria-controls="job-form-body">
+                    <span id="toggle-form-label">Hide form</span>
+                    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+                </button>
+            </div>
+            <div id="job-form-body">
+                <form id="add-job-form" class="job-form">
+                    <div class="form-group">
+                        <label for="company">Company <span class="required">*</span></label>
+                        <div class="autocomplete-wrapper">
+                            <input type="text" id="company" required placeholder="e.g. Google" autocomplete="off">
+                            <ul id="company-options" class="autocomplete-list hidden"></ul>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="role">Role <span class="required">*</span></label>
+                        <div class="autocomplete-wrapper">
+                            <input type="text" id="role" required placeholder="e.g. Frontend Developer" autocomplete="off">
+                            <ul id="role-options" class="autocomplete-list hidden"></ul>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="date">Date Applied <span class="required">*</span></label>
+                        <input type="date" id="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="stage">Current Stage</label>
+                        <select id="stage">
+                            <option value="Applied">Applied</option>
+                            <option value="Interviewing">Interviewing</option>
+                            <option value="Offer">Offer</option>
+                            <option value="Rejected">Rejected</option>
+                        </select>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="link">Job Posting Link</label>
+                        <input type="url" id="link" placeholder="https://...">
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="notes">Notes</label>
+                        <textarea id="notes" rows="2" placeholder="Recruiter name, salary range, anything useful…"></textarea>
+                    </div>
+                    <div class="form-group full-width form-actions">
+                        <button type="submit" class="btn btn-primary" id="submit-btn">Add Application</button>
+                    </div>
+                </form>
+            </div>
         </section>
 
+        <!-- ── Applications Table ── -->
         <section class="jobs-table-section">
+            <div class="section-header table-header">
+                <h2 class="section-title">Your Applications</h2>
+                <span id="app-count-label" class="app-count-label"></span>
+            </div>
+
             <div class="table-container">
-                <table id="jobs-table">
+                <table id="jobs-table" class="hidden">
                     <thead>
                         <tr>
                             <th>Company</th>
@@ -66,20 +139,22 @@
                             <th>Stage</th>
                             <th>Link</th>
                             <th>Notes</th>
+                            <th>Update Stage</th>
                             <th>Actions</th>
                         </tr>
                     </thead>
-                    <tbody id="jobs-tbody">
-                        <!-- Job rows will be populated here via JavaScript -->
-                    </tbody>
+                    <tbody id="jobs-tbody"></tbody>
                 </table>
             </div>
-            
-            <div id="empty-state" class="empty-state hidden">
-                <p>No job applications yet. Add one above to get started!</p>
+
+            <div id="empty-state" class="empty-state">
+                <div class="empty-icon">📋</div>
+                <p class="empty-title">No applications yet</p>
+                <p class="empty-sub">Fill in the form above to log your first job application. It only takes a minute!</p>
             </div>
         </section>
-    </div>
+
+    </div><!-- /.container -->
 
     <script src="app.js"></script>
 </body>
