@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scoutify - Job Application Tracker</title>
+    <meta name="description" content="A minimal, clean job application tracker.">
+    <!-- Google Fonts for modern typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="app-header">
+            <h1>Scoutify</h1>
+            <p>Keep track of your job applications</p>
+        </header>
+
+        <section class="add-job-section">
+            <form id="add-job-form" class="job-form">
+                <div class="form-group">
+                    <label for="company">Company <span class="required">*</span></label>
+                    <input type="text" id="company" required placeholder="e.g. Google">
+                </div>
+                <div class="form-group">
+                    <label for="role">Role <span class="required">*</span></label>
+                    <input type="text" id="role" required placeholder="e.g. Frontend Developer">
+                </div>
+                <div class="form-group">
+                    <label for="date">Date Applied <span class="required">*</span></label>
+                    <input type="date" id="date" required>
+                </div>
+                <div class="form-group">
+                    <label for="stage">Current Stage</label>
+                    <select id="stage">
+                        <option value="Applied">Applied</option>
+                        <option value="Interviewing">Interviewing</option>
+                        <option value="Offer">Offer</option>
+                        <option value="Rejected">Rejected</option>
+                    </select>
+                </div>
+                <div class="form-group full-width">
+                    <label for="link">Job Posting Link</label>
+                    <input type="url" id="link" placeholder="https://...">
+                </div>
+                <div class="form-group full-width">
+                    <label for="notes">Notes</label>
+                    <textarea id="notes" rows="2" placeholder="Any details..."></textarea>
+                </div>
+                <div class="form-group full-width form-actions">
+                    <button type="submit" class="btn btn-primary">Add Application</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="jobs-table-section">
+            <div class="table-container">
+                <table id="jobs-table">
+                    <thead>
+                        <tr>
+                            <th>Company</th>
+                            <th>Role</th>
+                            <th>Date Applied</th>
+                            <th>Stage</th>
+                            <th>Link</th>
+                            <th>Notes</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="jobs-tbody">
+                        <!-- Job rows will be populated here via JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+            
+            <div id="empty-state" class="empty-state hidden">
+                <p>No job applications yet. Add one above to get started!</p>
+            </div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
